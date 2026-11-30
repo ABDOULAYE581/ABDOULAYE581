@@ -1,0 +1,11 @@
+[Unit]
+Description=Sauvegarde quotidienne de CALY IT MALI
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=300
+Persistent=true
+Unit=caly-backup.service
+
+[Install]
+WantedBy=timers.target
