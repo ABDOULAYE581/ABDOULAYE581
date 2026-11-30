@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ error.code }} · CALY IT MALI{% endblock %}
+{% block content %}
+<section class="card auth error-page">
+  <span class="error-code" aria-hidden="true">{{ error.code }}</span>
+  <p class="eyebrow">{{ 'ACCÈS RÉSERVÉ' if error.code==403 else 'UNE ÉTAPE À REPRENDRE' }}</p>
+  <h1>{% if g.get("csrf_expired") %}Rouvrez votre formulaire{% elif error.code==404 %}Cette page est introuvable{% elif error.code==403 %}Cet espace est réservé{% elif error.code==429 %}Faisons une petite pause{% elif error.code==413 %}Votre demande est trop volumineuse{% elif error.code==500 %}Un problème est survenu{% else %}Vérifiez votre demande{% endif %}</h1>
+  <p>{% if g.get("csrf_expired") %}La session a changé ou le formulaire est resté ouvert trop longtemps. Cette demande n’a pas été exécutée. Rouvrez le formulaire, puis saisissez à nouveau vos informations.{% elif error.code==404 %}Le lien est peut-être incomplet ou la page n’existe plus. Retrouvez nos services depuis l’accueil.{% elif error.code==403 %}Votre compte n’a pas l’autorisation de consulter cette page. Vous pouvez retrouver vos propres demandes dans votre espace.{% elif error.code==429 %}Trop de tentatives ont été effectuées. Patientez quinze minutes avant de réessayer.{% elif error.code==413 %}Raccourcissez votre message et réessayez. Les pièces jointes ne sont pas prises en charge.{% elif error.code==500 %}Nous ne pouvons pas terminer cette action pour le moment. Réessayez plus tard ou contactez l’équipe.{% else %}{{ error.description }}{% endif %}</p>
+  {% if g.get('csrf_expired') %}
+  <p class="session-help">Si cela se reproduit dans l’aperçu intégré, ouvrez le site dans un nouvel onglet et autorisez ses cookies de session. Pour les comptes de démonstration, utilisez uniquement l’aperçu DÉMO du port 8081.</p>
+  <div class="error-actions"><a class="button-link" href="{{ g.form_recovery_url }}">Rouvrir le formulaire</a><a href="/">Retour à l’accueil</a></div>
+  {% else %}
+  <div class="error-actions"><a class="button-link" href="{{ '/espace' if g.user else '/connexion' }}">{{ 'Mon espace' if g.user else 'Me connecter' }}</a><a href="/">Retour à l’accueil</a></div>
+  {% endif %}
+</section>
+{% endblock %}

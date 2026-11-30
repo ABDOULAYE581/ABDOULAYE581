@@ -1,0 +1,16 @@
+[Unit]
+Description=Sauvegarde chiffree de CALY IT MALI
+
+[Service]
+Type=oneshot
+User=caly
+Group=caly
+WorkingDirectory=/opt/caly-bamba
+EnvironmentFile=/etc/caly-bamba.env
+ExecStart=/opt/caly-bamba/.venv/bin/flask --app app backup-db --directory /var/backups/caly-bamba --keep 14
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/caly-bamba /var/backups/caly-bamba

@@ -1,0 +1,14 @@
+# Recherche d’images : seules les photos utilisées sont conservées dans assets/
+image-search/
+.venv/
+instance/
+__pycache__/
+*.pyc
+backups/
+*.sqlite3.enc
+.env
+.env.*
+!.env.example
+.cache/
+node_modules/
+exports/
